@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type  { Todo } from "../types/Todo";
+import type { Todo } from "../types/Todo";
 import * as api from "../services/todoApi";
 
 const TodoApp = () => {
@@ -36,58 +36,74 @@ const TodoApp = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <h2>📝 Todo App</h2>
+    // NEW: Outer wrapper that centers the app both horizontally and vertically
+    <div style={styles.appContainer}>
+      <div style={styles.container}>
+        <h2>📝 Todo App</h2>
 
-      <div style={styles.inputBox}>
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Enter a todo..."
-          style={styles.input}
-        />
-        <button onClick={addTodo}>Add</button>
+        <div style={styles.inputBox}>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Enter a todo..."
+            style={styles.input}
+          />
+          <button onClick={addTodo}>Add</button>
+        </div>
+
+        {loading && <p>Loading...</p>}
+
+        <ul>
+          {todos.map((todo) => (
+            <li key={todo.id} style={styles.item}>
+              <span
+                onClick={() => toggle(todo.id)}
+                style={{
+                  textDecoration: todo.completed ? "line-through" : "none",
+                  cursor: "pointer",
+                }}
+              >
+                {todo.title}
+              </span>
+
+              <button onClick={() => remove(todo.id)}>❌</button>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      {loading && <p>Loading...</p>}
-
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id} style={styles.item}>
-            <span
-              onClick={() => toggle(todo.id)}
-              style={{
-                textDecoration: todo.completed ? "line-through" : "none",
-                cursor: "pointer",
-              }}
-            >
-              {todo.title}
-            </span>
-
-            <button onClick={() => remove(todo.id)}>❌</button>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 };
 
 const styles: any = {
+  appContainer: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",   // Use height instead of minHeight
+    width: "100%",
+    backgroundColor: "#f4f4f4",
+  },
+
   container: {
-    maxWidth: 400,
-    margin: "auto",
+    width: 400,   // Better than maxWidth for centering card
     padding: 20,
     border: "1px solid #ddd",
     borderRadius: 8,
+    backgroundColor: "#fff",
+    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
   },
+
   inputBox: {
     display: "flex",
     gap: 8,
   },
+
   input: {
     flex: 1,
     padding: 8,
   },
+
   item: {
     display: "flex",
     justifyContent: "space-between",
